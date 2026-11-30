@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061a3b">
+  <meta name="description" content="CraftBFF 大肥鱼工坊离线玩家入服申请与审核状态查询。">
+  <title>入服审核 | CraftBFF</title>
+  <link rel="icon" href="./assets/craftbff.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./player.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="https://xczongzi.net/CraftBFF/"><img src="./assets/logo.png" alt=""><span>XCzongzi</span></a>
+    <a class="home-link" href="https://xczongzi.net/CraftBFF/">返回服务器主页</a>
+  </header>
+  <main class="player-main" id="main">
+    <div class="page-heading"><h1>入服<span>审核</span></h1><p>CraftBFF · 大肥鱼工坊</p></div>
+    <div class="tabs" role="tablist" aria-label="入服审核">
+      <button type="button" id="apply-tab" role="tab" aria-selected="true" aria-controls="apply-panel">填写审核问卷</button>
+      <button type="button" id="status-tab" role="tab" aria-selected="false" aria-controls="status-panel" tabindex="-1">查看审核状态</button>
+    </div>
+    <section id="apply-panel" role="tabpanel" aria-labelledby="apply-tab">
+      <div id="questionnaire">
+        <div class="form-intro"><p>不需要正式作答，正常填写、表达自己的想法即可。</p><p class="mail-notice">请及时检查您的邮箱。审核结果会通过邮件发送；审核通过后，进入服务器的临时密码也会发送至该邮箱。</p></div>
+        <form id="apply-form" class="questionnaire" aria-label="入服审核问卷">
+          <div class="identity-fields">
+            <div class="field"><label for="email">您的常用邮箱</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="用于接收审核结果和临时密码" required></div>
+            <div class="field"><label for="game-id">1. 你想要使用的离线 ID</label><input id="game-id" name="gameId" class="mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,16}" minlength="3" maxlength="16" aria-describedby="id-hint id-message" required><p class="hint" id="id-hint">区分大小写，3–16 位字母、数字或下划线；不能与正版或已通过审核的 ID 重合。</p><p id="id-message" class="field-message" role="status" aria-live="polite"></p></div>
+          </div>
+          <div id="questions" class="questions"></div>
+          <div class="honeypot" aria-hidden="true"><label for="website">网站</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="form-end"><p class="privacy">您的回答仅供管理员审核，不会公开。感谢您的填写与支持。</p><label class="checkbox-label"><input id="email-confirmed" name="emailConfirmed" type="checkbox" required><span>我已确认邮箱无误，并知晓需要及时查收审核结果及临时密码。</span></label><p id="apply-error" class="error-message" role="alert" hidden></p><button id="submit-application" class="button primary" type="submit" disabled>提交申请</button></div>
+        </form>
+      </div>
+      <div id="submission-success" class="result-panel" tabindex="-1" hidden><h2>申请已提交</h2><p id="submitted-id" class="mono"></p><p>管理员会尽快查看您的申请。</p><div class="notice"><strong>请及时检查您的邮箱</strong><p>审核结果会发送至 <span id="submitted-email"></span>。审核通过后，进入服务器的临时密码也会通过邮件发送，请同时留意垃圾邮件。</p></div><button id="go-to-status" class="button primary" type="button">查看审核状态</button></div>
+    </section>
+    <section id="status-panel" role="tabpanel" aria-labelledby="status-tab" hidden>
+      <div class="query-panel"><h2>查看审核状态</h2><form id="status-form"><div class="field"><label for="query-id">游戏 ID</label><input id="query-id" name="gameId" class="mono" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,16}" minlength="3" maxlength="16" placeholder="请与申请时的大小写保持一致" required></div><button class="button primary" type="submit">查询</button></form><p id="status-error" class="error-message" role="alert" hidden></p><div id="status-result" class="status-result" role="status" aria-live="polite" hidden><p id="status-game-id" class="mono"></p><h3 id="status-label"></h3><p id="status-help"></p></div></div>
+    </section>
+    <noscript><p class="error-message">请启用 JavaScript 后填写问卷或查询状态。</p></noscript>
+  </main>
+  <footer class="site-footer"><span>CraftBFF · 大肥鱼工坊</span><a id="admin-link" href="https://craftbff-api.xczongzi.net/CraftBFF/apply/admin/">管理后台</a></footer>
+</body>
+</html>
